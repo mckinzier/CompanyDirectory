@@ -6,9 +6,10 @@ class EmployeeNode:
         left (EmployeeNode): The left child node, representing the left subordinate.
         right (EmployeeNode): The right child node, representing the right subordinate.
     '''
-
-    # Delete this line and implement the class below
-    pass
+    def __init__(self, name):
+        self.name = name
+        self.left = None
+        self.right = None
 
 class TeamTree:
     '''
@@ -20,19 +21,77 @@ class TeamTree:
         print_tree(node=None, level=0): Prints the tree structure starting from the given node.
 
     '''
+    def __init__(self):
+        self.root = None
+
+    def insert(self, manager_name, employee_name, side, current_node=None):
+
+        if self.root is None:
+            print("Tree is empty, please add a team lead.")
+            return
+
+        if current_node is None:
+            current_node = self.root
+
+        if current_node.name == manager_name:
+            if side == "left" and current_node.left is None:
+                current_node.left = EmployeeNode(employee_name)
+                print(f"{employee_name} added as LEFT subordinate of {manager_name}.")
+                return True
+
+            elif side == "right" and current_node.right is None:
+                current_node.right = EmployeeNode(employee_name)
+                print(f"{employee_name} added as RIGHT subordinate of {manager_name}.")
+                return True
+
+            else:
+                print(f"{manager_name} already has a {side} subordinate.")
+                return False
+
+        found_left = False
+        found_right = False
+
+        if current_node.left:
+            found_left = self.insert(manager_name, employee_name, side, current_node.left)
+
+        if current_node.right:
+            found_right = self.insert(manager_name, employee_name, side, current_node.right)    
+
+        if not (found_left or found_right):
+            if current_node == self.root:
+                print(f"Manager {manager_name} not found in the tree.")
+            return False
+        return True
     
-    # Delete this line and implement the class below
-    pass
+    def print_tree(self, node=None, level=0):
+        if node is None:
+            if level == 0:
+                node = self.root
+
+            if node is None:
+                print("The team structure is empty.")
+                return
+            else:
+                return
+
+        indent = "    " * level
+        print(f"{indent}- {node.name}")
+
+        self.print_tree(node.left, level + 1)
+        self.print_tree(node.right, level + 1)   
 
 # Test your code here
+tree = TeamTree()
+tree.root = EmployeeNode("Jordan")
 
+tree.insert("Jordan", "Alex", "left")
+tree.insert("Jordan", "Taylor", "right")
+tree.insert("Riley", "Morgan", "left")
+tree.insert("Riley", "Dana", "right")
+tree.insert("Alex", "Sam", "left")
+tree.insert("Jordan", "Jamie", "right")
 
-
-
-
-
-
-
+tree.print_tree()
 
 # CLI functionality
 def company_directory():

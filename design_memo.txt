@@ -1,0 +1,24 @@
+At the bottom of your file or in a separate .txt file, include a short reflection (200–300 words) that answers the following questions:
+
+How did recursive insertion work?
+What challenges did you face when finding the right spot for a new employee?
+When might trees be preferable to other data structures in real-world systems?
+
+------------
+1
+------------
+Recursive insertion worked by searching through the binary tree until it found the manager. When it does find the manager, it checks whether the 
+requested side is available and then creates a new employee node. If the manager is not found, the function recursively searches the left and right 
+subtree until it finds the correct manager. 
+
+------------
+2
+------------
+Some challenges I faced were were finding the place the new employee was supposed to go. I had to understamd how the function movees through the tree
+ad checks each node. I am someonee that needs to see things to understand a lot of the time so trees were a new way of thinking. Then making sure the requested side wasn't already occupied.
+
+------------
+3
+------------
+Trees would be preferable to other data types when you have information that needs to be organized in a hierarchial structure like the example given in our sources.
+You have an interactive quiz where everyone starts with the same question and based on if you got it irght or wrong, you move on to something harder or easier. The source explains that a list would not be able to do this since a list doesn't branch, it progresses.
